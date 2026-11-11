@@ -1,0 +1,8 @@
+{"id":"demo-001","job_family":"backend","resume_skills":["Go","MySQL","Redis"],"jd_skills":["Go","MySQL","Redis"],"label":1,"review_status":"reviewed","pii_removed":true}
+{"id":"demo-002","job_family":"backend","resume_skills":["Python","FastAPI","SQL"],"jd_skills":["Python","FastAPI","SQL"],"label":1,"review_status":"reviewed","pii_removed":true}
+{"id":"demo-003","job_family":"frontend","resume_skills":["Vue3","Git"],"jd_skills":["Vue3","Git"],"label":1,"review_status":"reviewed","pii_removed":true}
+{"id":"demo-004","job_family":"data","resume_skills":["Python","NLP","RAG"],"jd_skills":["Python","NLP","RAG"],"label":1,"review_status":"reviewed","pii_removed":true}
+{"id":"demo-005","job_family":"backend","resume_skills":["Java"],"jd_skills":["Go","Redis","Kafka"],"label":0,"review_status":"reviewed","pii_removed":true}
+{"id":"demo-006","job_family":"backend","resume_skills":["Vue3"],"jd_skills":["Python","FastAPI"],"label":0,"review_status":"reviewed","pii_removed":true}
+{"id":"demo-007","job_family":"data","resume_skills":["Java","Spring Boot"],"jd_skills":["Python","NLP","RAG"],"label":0,"review_status":"reviewed","pii_removed":true}
+{"id":"demo-008","job_family":"devops","resume_skills":["Git","Linux"],"jd_skills":["Docker","Kubernetes"],"label":0,"review_status":"reviewed","pii_removed":true}

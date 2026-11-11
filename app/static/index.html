@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>求职决策智能匹配系统</title>
+  <style>
+    :root { font-family: "Microsoft YaHei", sans-serif; color: #1d2939; background: #f4f7fb; }
+    body { margin: 0; } main { max-width: 1180px; margin: 0 auto; padding: 38px 24px 60px; }
+    h1 { margin: 0 0 8px; font-size: 32px; } .muted { color: #667085; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
+    section { background: white; border: 1px solid #dce3ec; border-radius: 10px; padding: 20px; }
+    textarea { width: 100%; min-height: 180px; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; font: inherit; resize: vertical; }
+    button { margin-top: 16px; background: #155eef; border: 0; border-radius: 6px; color: white; padding: 11px 18px; font-size: 15px; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    input[type=file] { width: 100%; margin: 8px 0 14px; font: inherit; }
+    .result { margin-top: 18px; } .score { font-size: 48px; font-weight: 700; color: #155eef; }
+    .chips span { display: inline-block; background: #edf4ff; color: #155eef; padding: 4px 8px; margin: 4px 4px 0 0; border-radius: 4px; }
+    li { margin: 8px 0; } .notice { background: #fff8e6; border: 1px solid #f4d58a; padding: 10px; border-radius: 6px; margin-top: 16px; }
+    @media(max-width: 760px){ .grid { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>面向求职决策的智能岗位匹配与简历优化系统</h1>
+  <div class="muted">生产化原型 · BGE 预训练编码器 + 可解释硬约束 + 规则降级</div>
+  <div class="notice" id="model-status">正在读取模型状态...</div>
+  <div class="grid">
+    <section><h2>简历文件或文本</h2><input id="resume-file" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.bmp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" /><div id="parse-status" class="muted">支持 PDF、DOCX 和图片，识别后可在文本框校对。</div><textarea id="resume">本科，掌握 Go、Python、MySQL、Redis，参与过后端项目开发，使用 Git 和 Linux。</textarea></section>
+    <section><h2>岗位 JD</h2><textarea id="jd">招聘后端开发，要求掌握 Go、MySQL、Redis、Kafka，熟悉 Docker，1 年经验。</textarea></section>
+  </div>
+  <button id="run">开始分析</button>
+  <section class="result" id="result"><div class="muted">点击“开始分析”查看匹配结果。</div></section>
+</main>
+<script>
+const result = document.querySelector('#result');
+const parseStatus = document.querySelector('#parse-status');
+document.querySelector('#resume-file').addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  parseStatus.textContent = `正在识别 ${file.name}...`;
+  const form = new FormData();
+  form.append('file', file);
+  try {
+    const response = await fetch('/api/resume/parse', { method: 'POST', body: form });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || '简历识别失败');
+    document.querySelector('#resume').value = data.text;
+    parseStatus.textContent = `${data.filename} · ${data.source} · OCR 置信度 ${Math.round(data.confidence * 100)}% · ${data.message}`;
+  } catch (error) {
+    parseStatus.textContent = error.message;
+  }
+});
+fetch('/api/model-info').then(r => r.json()).then(data => {
+  const m = data.runtime;
+  document.querySelector('#model-status').textContent = m.ready ? `模型已就绪：${m.name} · 向量 ${m.embedding_dim} 维 · ${m.head_ready ? '监督头已加载' : '未加载监督头'}` : '当前为规则降级模式：未加载预训练权重，可继续使用演示功能。';
+}).catch(() => document.querySelector('#model-status').textContent = '模型状态读取失败，当前功能仍可使用。');
+document.querySelector('#run').onclick = async () => {
+  const button = document.querySelector('#run');
+  button.disabled = true;
+  result.innerHTML = '<div class="muted">分析中...</div>';
+  try {
+    const res = await fetch('/api/analyze', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({resume:document.querySelector('#resume').value, jd:document.querySelector('#jd').value}) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || '分析失败');
+    result.innerHTML = `<div class="score">${data.score} 分</div><div class="muted">模型：${data.provider} · 语义 ${data.score_breakdown.semantic} · 词法 ${data.score_breakdown.lexical} · 硬约束扣分 ${data.score_breakdown.hard_penalty}</div><h3>匹配技能</h3><div class="chips">${data.matched_skills.map(x=>`<span>${x}</span>`).join('') || '暂无'}</div><h3>能力缺口</h3><div class="chips">${data.gaps.map(x=>`<span>${x}</span>`).join('') || '暂无'}</div><h3>简历优化建议</h3><ul>${data.suggestions.map(x=>`<li>${x}</li>`).join('')}</ul><div class="notice">${data.disclaimer}</div>`;
+  } catch (error) {
+    result.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
