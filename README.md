@@ -2,6 +2,7 @@
 
 软件 2303 班第十组，创新综合实践终期版。中期文稿、旧说明及 8 条技能演示样本仅用于追溯。当前模型、数据和验收步骤以本页和下列材料为准。
 
+- [终期答辩 PPTX（10 页，含演讲者备注）](outputs/job-match-final-defense.pptx)
 - [答辩讲稿、现场脚本和追问](outputs/答辩讲稿与追问.md)
 - [腾讯云 HAI 课程实例部署](HAI.md)
 - [腾讯云开通、验证和部署](outputs/腾讯云上手指南.md)
@@ -59,7 +60,7 @@ python -m scripts.package_cloud
 
 - `job-match-hai.zip` 用于腾讯云 HAI 课程实例，模型权重需另行准备。
 - `job-match-cloudbase.zip` 用于 CloudBase 容器部署。
-- `job-match-final-source.zip` 包含源码、文档、演示材料和两个部署包。
+- `job-match-final-source.zip` 包含源码、文档、终期答辩 PPTX、讲稿、演示材料和两个部署包。
 
 ## 代码入口
 

@@ -18,6 +18,7 @@ HAI = [
     "tests/test_app.py", "tests/test_hai.py", "tests/test_hai_evaluation.py", "HAI.md",
 ]
 SUBMISSION = [
+    "outputs/job-match-final-defense.pptx",
     ".gitignore", ".env.example", "README.md", "requirements-ml.txt", "artifacts/local_cases.json",
     "scripts/build_evidence.py", "outputs/腾讯云实测记录.html",
     "scripts/configure_cloud.py", "scripts/package_cloud.py", "scripts/prepare_data.py", "work/ocr-smoke.png",
