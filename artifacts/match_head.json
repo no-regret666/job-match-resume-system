@@ -1,0 +1,42 @@
+{
+  "features": [
+    "cosine",
+    "word_coverage",
+    "bigram_coverage",
+    "skill_coverage",
+    "skill_jaccard",
+    "bigram_cosine"
+  ],
+  "weights": [
+    3.4911954664,
+    3.3540147417,
+    -8.4231112412,
+    -0.3239010262,
+    0.4328785048,
+    35.7218438988
+  ],
+  "bias": -1.7934252868,
+  "threshold": 0.29,
+  "contextual": {
+    "features": [
+      "cosine",
+      "word_coverage",
+      "bigram_coverage",
+      "skill_coverage",
+      "skill_jaccard",
+      "bigram_cosine",
+      "job_prior"
+    ],
+    "weights": [
+      3.4855838726,
+      3.3296658615,
+      -8.3409962197,
+      -0.3234972852,
+      0.4263290297,
+      35.4962504947,
+      0.1338276478
+    ],
+    "bias": -1.8178110322,
+    "threshold": 0.29
+  }
+}

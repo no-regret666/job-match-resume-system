@@ -1,0 +1,11 @@
+{
+  "mode": "FastAPI TestClient, local, concurrency=1",
+  "os": "Darwin",
+  "arch": "arm64",
+  "python": "3.12.16",
+  "warmup": 20,
+  "requests": 400,
+  "success": 400,
+  "p50_ms": 0.85,
+  "p95_ms": 1.08
+}

@@ -1,11 +1,8 @@
 {
-  "provider": "semantic",
-  "model_name": "BAAI/bge-small-zh-v1.5",
-  "task_head": "logistic-regression",
-  "max_seq_length": 512,
-  "embedding_dim": 512,
-  "similarity_weight": 0.65,
-  "lexical_weight": 0.35,
-  "hard_requirement_penalty": 15,
-  "artifact_path": "artifacts/match_head.joblib"
+  "model": "hy4-flash",
+  "timeout_seconds": 25,
+  "max_tokens": 900,
+  "semantic_weight": 0.30,
+  "hard_penalty": 20,
+  "threshold": 65
 }

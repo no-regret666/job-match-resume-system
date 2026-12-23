@@ -1,0 +1,337 @@
+{
+  "pairs": 40,
+  "positive": 20,
+  "negative": 20,
+  "metrics": {
+    "tp": 18,
+    "fp": 0,
+    "tn": 20,
+    "fn": 2,
+    "accuracy": 0.95,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9474
+  },
+  "results": [
+    {
+      "title": "Go 后端开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 78,
+      "reason": "已做过订单、数据库和缓存，Kafka 待补。",
+      "cloud": null
+    },
+    {
+      "title": "Go 后端开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 89,
+      "reason": "服务端职责吻合，学历超过要求。",
+      "cloud": null
+    },
+    {
+      "title": "Go 后端开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 0,
+      "reason": "同为交易场景，缺少后端技术证据。",
+      "cloud": null
+    },
+    {
+      "title": "Go 后端开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 80,
+      "reason": "技术覆盖高，最低学历条件不满足。",
+      "cloud": null
+    },
+    {
+      "title": "Web 前端开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 89,
+      "reason": "有后台开发和构建经验。",
+      "cloud": null
+    },
+    {
+      "title": "Web 前端开发",
+      "actual": 0,
+      "expected": 1,
+      "score": 56,
+      "reason": "框架与语言吻合，样式表是 CSS 的相关表述。",
+      "cloud": null
+    },
+    {
+      "title": "Web 前端开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 22,
+      "reason": "偏移动端，目标框架证据不足。",
+      "cloud": null
+    },
+    {
+      "title": "Web 前端开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 0,
+      "reason": "只在评审中接触术语，缺少实践。",
+      "cloud": null
+    },
+    {
+      "title": "数据分析师",
+      "actual": 0,
+      "expected": 1,
+      "score": 60,
+      "reason": "销售漏斗分析有对应证据。",
+      "cloud": null
+    },
+    {
+      "title": "数据分析师",
+      "actual": 1,
+      "expected": 1,
+      "score": 80,
+      "reason": "可覆盖查询、可视化与报表。",
+      "cloud": null
+    },
+    {
+      "title": "数据分析师",
+      "actual": 0,
+      "expected": 0,
+      "score": 20,
+      "reason": "一般表格使用无法证明数据分析能力。",
+      "cloud": null
+    },
+    {
+      "title": "数据分析师",
+      "actual": 0,
+      "expected": 0,
+      "score": 60,
+      "reason": "未达到年限要求。",
+      "cloud": null
+    },
+    {
+      "title": "Java 服务端开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 89,
+      "reason": "审批系统覆盖核心技术。",
+      "cloud": null
+    },
+    {
+      "title": "Java 服务端开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 78,
+      "reason": "负责库存服务，主要框架匹配。",
+      "cloud": null
+    },
+    {
+      "title": "Java 服务端开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 80,
+      "reason": "时间不足，不能用技能命中抵消。",
+      "cloud": null
+    },
+    {
+      "title": "Java 服务端开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 0,
+      "reason": "JavaScript 与 Java 是不同语言。",
+      "cloud": null
+    },
+    {
+      "title": "云平台运维",
+      "actual": 1,
+      "expected": 1,
+      "score": 80,
+      "reason": "容器发布和监控经验明确。",
+      "cloud": null
+    },
+    {
+      "title": "云平台运维",
+      "actual": 1,
+      "expected": 1,
+      "score": 80,
+      "reason": "经验超过区间下限。",
+      "cloud": null
+    },
+    {
+      "title": "云平台运维",
+      "actual": 0,
+      "expected": 0,
+      "score": 20,
+      "reason": "缺少容器平台实践。",
+      "cloud": null
+    },
+    {
+      "title": "云平台运维",
+      "actual": 0,
+      "expected": 0,
+      "score": 80,
+      "reason": "年限低于最低要求。",
+      "cloud": null
+    },
+    {
+      "title": "测试开发工程师",
+      "actual": 1,
+      "expected": 1,
+      "score": 91,
+      "reason": "接口回归和数据验证均有证据。",
+      "cloud": null
+    },
+    {
+      "title": "测试开发工程师",
+      "actual": 1,
+      "expected": 1,
+      "score": 82,
+      "reason": "接口自动化实践充足。",
+      "cloud": null
+    },
+    {
+      "title": "测试开发工程师",
+      "actual": 0,
+      "expected": 0,
+      "score": 80,
+      "reason": "不满足最低学历。",
+      "cloud": null
+    },
+    {
+      "title": "测试开发工程师",
+      "actual": 0,
+      "expected": 0,
+      "score": 0,
+      "reason": "未体现脚本和接口测试工具。",
+      "cloud": null
+    },
+    {
+      "title": "大模型应用开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 78,
+      "reason": "检索增强生成与 RAG 同义。",
+      "cloud": null
+    },
+    {
+      "title": "大模型应用开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 67,
+      "reason": "有知识检索链路经验。",
+      "cloud": null
+    },
+    {
+      "title": "大模型应用开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 22,
+      "reason": "使用产品不能证明开发能力。",
+      "cloud": null
+    },
+    {
+      "title": "大模型应用开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 80,
+      "reason": "学历条件未满足。",
+      "cloud": null
+    },
+    {
+      "title": "Android 开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 75,
+      "reason": "安卓客户端开发与协作证据齐全。",
+      "cloud": null
+    },
+    {
+      "title": "Android 开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 75,
+      "reason": "移动端语言和平台吻合。",
+      "cloud": null
+    },
+    {
+      "title": "Android 开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 25,
+      "reason": "移动端平台不同。",
+      "cloud": null
+    },
+    {
+      "title": "Android 开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 0,
+      "reason": "管理工作不能证明客户端编程能力。",
+      "cloud": null
+    },
+    {
+      "title": "机器学习工程师",
+      "actual": 1,
+      "expected": 1,
+      "score": 89,
+      "reason": "图像分类与岗位直接相关。",
+      "cloud": null
+    },
+    {
+      "title": "机器学习工程师",
+      "actual": 1,
+      "expected": 1,
+      "score": 78,
+      "reason": "图像算法与工具吻合。",
+      "cloud": null
+    },
+    {
+      "title": "机器学习工程师",
+      "actual": 0,
+      "expected": 0,
+      "score": 80,
+      "reason": "学历未达到硕士门槛。",
+      "cloud": null
+    },
+    {
+      "title": "机器学习工程师",
+      "actual": 0,
+      "expected": 0,
+      "score": 0,
+      "reason": "数据审核与算法研发内容不同。",
+      "cloud": null
+    },
+    {
+      "title": "大数据开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 89,
+      "reason": "有完整数仓加工经验。",
+      "cloud": null
+    },
+    {
+      "title": "大数据开发",
+      "actual": 1,
+      "expected": 1,
+      "score": 78,
+      "reason": "具备离线加工与流处理经历。",
+      "cloud": null
+    },
+    {
+      "title": "大数据开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 22,
+      "reason": "业务建表与数据仓库加工不同。",
+      "cloud": null
+    },
+    {
+      "title": "大数据开发",
+      "actual": 0,
+      "expected": 0,
+      "score": 80,
+      "reason": "年限不够。",
+      "cloud": null
+    }
+  ]
+}

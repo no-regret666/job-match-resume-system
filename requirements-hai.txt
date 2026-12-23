@@ -1,0 +1,4 @@
+-r requirements.txt
+transformers==4.57.6
+modelscope==1.33.0
+# Reuse the course image's CUDA PyTorch through a project-only venv.

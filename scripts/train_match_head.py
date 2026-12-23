@@ -1,40 +1,58 @@
-"""Train a lightweight supervised head on frozen BGE embeddings.
-
-This is task adaptation, not pretraining the encoder from scratch. The encoder
-weights remain the published checkpoint; only the logistic head is trained from
-our reviewed positive/negative pairs.
-"""
-import argparse
-import json
+"""Fit L2 logistic regression, tune on validation, then score untouched jobs."""
 from pathlib import Path
-
-import joblib
+import json
 import numpy as np
-from sentence_transformers import SentenceTransformer
-from sklearn.linear_model import LogisticRegression
+from app.benchmark import read_rows, predict, metrics, TABLE, REPORT, MODEL, digest
+from app.features import FEATURES
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data/match_samples.jsonl")
-    parser.add_argument("--output", default="artifacts/match_head.joblib")
-    parser.add_argument("--model", default="BAAI/bge-small-zh-v1.5")
-    args = parser.parse_args()
-    rows = [json.loads(line) for line in Path(args.data).read_text(encoding="utf-8").splitlines() if line.strip()]
-    texts = [("、".join(row["resume_skills"]), "、".join(row["jd_skills"])) for row in rows]
-    encoder = SentenceTransformer(args.model)
-    resume_vectors = encoder.encode([a for a, _ in texts], normalize_embeddings=True)
-    jd_vectors = encoder.encode([b for _, b in texts], normalize_embeddings=True)
-    # One scalar feature keeps the task head auditable and easy to recalibrate.
-    features = np.array([[float(np.dot(left, right))] for left, right in zip(resume_vectors, jd_vectors)])
-    labels = np.array([row["label"] for row in rows])
-    if len(set(labels.tolist())) < 2:
-        raise ValueError("training data must contain both positive and negative labels")
-    head = LogisticRegression(class_weight="balanced", random_state=42).fit(features, labels)
-    output = Path(args.output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(head, output)
-    print(json.dumps({"output": str(output), "rows": len(rows), "labels": {"positive": int(labels.sum()), "negative": int((labels == 0).sum())}}, ensure_ascii=False))
+def fit(rows, columns=FEATURES):
+    x = np.array([r[3][:len(columns)] for r in rows])
+    y = np.array([r[2] for r in rows])
+    mean, scale = x.mean(0), x.std(0).clip(1e-8)
+    design = np.column_stack([np.ones(len(x)), (x-mean)/scale])
+    beta = np.zeros(design.shape[1])
+    penalty = np.diag([0.] + [1.]*len(columns))
+    for _ in range(50):  # Newton's method, unpenalized intercept
+        p = 1/(1+np.exp(-np.clip(design @ beta, -40, 40)))
+        gradient = design.T @ (p-y) + penalty @ beta
+        hessian = (design.T * (p*(1-p))) @ design + penalty
+        step = np.linalg.solve(hessian, gradient)
+        beta -= step
+        if np.linalg.norm(step) < 1e-9:
+            break
+    weights = beta[1:]/scale
+    return {"features": list(columns), "weights": weights.round(10).tolist(),
+            "bias": round(float(beta[0] - mean @ weights), 10)}
+
+
+def evaluate(groups, scorer):
+    scores = [scorer(r[3]) for r in groups["validation"]]
+    labels = [r[2] for r in groups["validation"]]
+    threshold = max([i/100 for i in range(1, 100)],
+                    key=lambda t: metrics(labels, [x >= t for x in scores])["f1"])
+    test = groups["test"]
+    return {"threshold": threshold, **metrics([r[2] for r in test], [scorer(r[3]) >= threshold for r in test])}
+
+
+def save(path: Path, obj):
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main():
+    groups = read_rows()
+    model = fit(groups["train"])
+    lr = evaluate(groups, lambda x: predict(x, model))
+    baseline = evaluate(groups, lambda x: x[0])
+    contextual = fit(groups["train"], (*FEATURES, "job_prior"))
+    contextual_eval = evaluate(groups, lambda x: predict(x, contextual))
+    save(MODEL, {**model, "threshold": lr["threshold"], "contextual": {**contextual, "threshold": contextual_eval["threshold"]}})
+    report = {"dataset_sha256": digest(TABLE), "model_sha256": digest(MODEL),
+              "shared_resumes_train_test": len({r[0] for r in groups["train"]} & {r[0] for r in groups["test"]}),
+              "baseline": baseline, "logistic": lr, "contextual": contextual_eval}
+    save(REPORT, report)
+    print(report)
 
 
 if __name__ == "__main__":

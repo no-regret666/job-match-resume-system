@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Go 后端开发",
+    "jd": "负责订单服务与接口开发。要求本科及以上，1 年以上经验。熟悉 Go、MySQL、Redis、Kafka。Docker 部署经验优先。",
+    "cases": [
+      [1,"本科，2 年后端开发经验。\n在校园二手交易平台负责订单服务，用 Go 实现下单与库存校验。\n使用 MySQL 存储订单，Redis 缓存商品详情，通过 Docker 部署测试环境。","已做过订单、数据库和缓存，Kafka 待补。"],
+      [1,"硕士，一年项目经验。使用 Golang 和 Kafka 搭建消息通知服务，以 MySQL 持久化消息，用 Redis 做幂等校验。","服务端职责吻合，学历超过要求。"],
+      [0,"本科，2 年前端开发经验。使用 Vue3、TypeScript 实现商城购物车，负责页面还原和联调。","同为交易场景，缺少后端技术证据。"],
+      [0,"大专，3 年经验。用 Go、MySQL、Redis 和 Kafka 开发支付模块，熟悉 Docker。","技术覆盖高，最低学历条件不满足。"]
+    ]
+  },
+  {
+    "title": "Web 前端开发",
+    "jd": "开发商家管理后台和数据看板。要求本科，经验不限，掌握 Vue3、TypeScript、CSS、Vite。熟悉 Pinia 优先。",
+    "cases": [
+      [1,"本科应届生。用 Vue 3 和 TypeScript 开发选课后台，采用 Vite 构建，用 CSS 完成移动端适配。","有后台开发和构建经验。"],
+      [1,"本科，使用 Vue.js、TS、Pinia 开发电商后台，维护样式表和组件库。","框架与语言吻合，样式表是 CSS 的相关表述。"],
+      [0,"本科，使用 React Native 开发安卓应用，熟悉 JavaScript 和 CSS。","偏移动端，目标框架证据不足。"],
+      [0,"本科，负责后台排期和需求跟踪，在评审中听过 Vue、TypeScript、CSS，但未参与编码。","只在评审中接触术语，缺少实践。"]
+    ]
+  },
+  {
+    "title": "数据分析师",
+    "jd": "本科及以上，1 年数据分析经验。使用 SQL、Python、Excel、Tableau 完成销售漏斗分析与周报。",
+    "cases": [
+      [1,"本科，2 年经验。用 SQL 汇总销售明细，用 Python 处理缺失订单，以 Excel 输出每周转化率。","销售漏斗分析有对应证据。"],
+      [1,"硕士，三年数据分析经验。用结构化查询语言统计转化漏斗，使用 Excel 和 Tableau 交付周报。","可覆盖查询、可视化与报表。"],
+      [0,"本科，3 年行政工作经验。仅用 Excel 维护员工出勤台账和会议室排期。","一般表格使用无法证明数据分析能力。"],
+      [0,"本科，0 年经验。毕业设计用 SQL、Python、Excel、Tableau 制作销售看板。","未达到年限要求。"]
+    ]
+  },
+  {
+    "title": "Java 服务端开发",
+    "jd": "本科以上，至少 2 年开发经验。使用 Java、Spring Boot、MyBatis、MySQL 开发业务系统，Redis 为加分项。",
+    "cases": [
+      [1,"本科，3 年服务端经验。使用 Java、SpringBoot、MyBatis、MySQL 实现采购审批与审计日志。","审批系统覆盖核心技术。"],
+      [1,"硕士，2 年开发经验。基于 Java 和 Spring Boot 管理库存，用 MySQL 存储、Redis 缓存。","负责库存服务，主要框架匹配。"],
+      [0,"本科，1 年开发经验。用 Java、Spring Boot、MyBatis、MySQL 和 Redis 完成校园借阅系统。","时间不足，不能用技能命中抵消。"],
+      [0,"本科，三年工作经验。熟悉 JavaScript、Node.js、MongoDB，维护内容网站。","JavaScript 与 Java 是不同语言。"]
+    ]
+  },
+  {
+    "title": "云平台运维",
+    "jd": "负责容器平台发布与稳定性。至少大专，2-4 年经验。熟悉 Linux、Docker、Kubernetes、Prometheus，掌握 Shell。",
+    "cases": [
+      [1,"大专，2 年运维经验。在 Linux 上用 Docker 构建镜像，在 K8s 上发布服务，用 Prometheus 监控。","容器发布和监控经验明确。"],
+      [1,"本科，5 年平台维护经验。用 Shell 维护 Linux 服务器，基于 Kubernetes 管理 Docker 容器和告警。","经验超过区间下限。"],
+      [0,"本科，三年网络维护经验。负责交换机布线、Linux 开户，未接触 Kubernetes。","缺少容器平台实践。"],
+      [0,"本科，1 年经验。用 Linux、Docker、Kubernetes、Prometheus、Shell 维护校内测试集群。","年限低于最低要求。"]
+    ]
+  },
+  {
+    "title": "测试开发工程师",
+    "jd": "本科，1 年经验。负责接口测试与回归。熟悉 Python、pytest、Postman 和 SQL。JMeter 优先。",
+    "cases": [
+      [1,"本科，2 年经验。用 Python 和 pytest 编写回归脚本，Postman 发起请求，用 SQL 校验返回值，负责接口测试。","接口回归和数据验证均有证据。"],
+      [1,"本科，1 年经验。用 Python、pytest、SQL 编写 API testing 用例并用 JMeter 跑压测。","接口自动化实践充足。"],
+      [0,"大专，4 年接口测试经验。精通 Python、pytest、Postman、SQL，使用 JMeter 进行压力测试。","不满足最低学历。"],
+      [0,"本科，2 年手工测试经验。负责验收文档和测试机管理，未使用过 Python。","未体现脚本和接口测试工具。"]
+    ]
+  },
+  {
+    "title": "大模型应用开发",
+    "jd": "本科，经验不限。使用 Python、FastAPI、RAG、LangChain 构建知识库问答，Docker 优先。",
+    "cases": [
+      [1,"本科应届生。使用 Python 和 FastAPI 编写问答接口，以检索增强生成完成校规查询，用 Docker 部署。","检索增强生成与 RAG 同义。"],
+      [1,"硕士，基于 Python、LangChain 搭建知识库，使用 RAG 减少回答偏差。","有知识检索链路经验。"],
+      [0,"本科，使用 Python 做财务表格统计和可视化，会使用聊天机器人润色邮件。","使用产品不能证明开发能力。"],
+      [0,"大专，使用 Python、FastAPI、RAG、LangChain 和 Docker 开发问答系统。","学历条件未满足。"]
+    ]
+  },
+  {
+    "title": "Android 开发",
+    "jd": "至少本科，1 年开发经验。使用 Android、Kotlin、Java 和 Git 维护移动端客户端。",
+    "cases": [
+      [1,"本科，1 年经验。使用 Kotlin 维护安卓出行客户端，用 Git 做分支管理。","安卓客户端开发与协作证据齐全。"],
+      [1,"本科，3 年开发经验。用 Java 和 Kotlin 重构 Android 端消息中心。","移动端语言和平台吻合。"],
+      [0,"硕士，2 年开发经验。用 Swift 开发 iOS 客户端，通过 Git 维护代码。","移动端平台不同。"],
+      [0,"本科，3 年项目管理经验。负责 Android 团队的 Java 和 Kotlin 项目排期，用 Git 查看进度，未参与开发。","管理工作不能证明客户端编程能力。"]
+    ]
+  },
+  {
+    "title": "机器学习工程师",
+    "jd": "硕士及以上，经验不限。使用 Python、PyTorch、NumPy 和机器学习方法开发图像识别算法，OpenCV 优先。",
+    "cases": [
+      [1,"硕士，使用 Python、PyTorch 与 NumPy 实现图像分类，参加机器学习竞赛。","图像分类与岗位直接相关。"],
+      [1,"博士，在医学图像项目用 Python、PyTorch、OpenCV 做机器学习与数据增强。","图像算法与工具吻合。"],
+      [0,"本科，使用 Python、PyTorch、NumPy、OpenCV 完成机器学习课程。","学历未达到硕士门槛。"],
+      [0,"硕士，以 Excel 管理图片标注进度，负责审核外包数据质量。","数据审核与算法研发内容不同。"]
+    ]
+  },
+  {
+    "title": "大数据开发",
+    "jd": "本科，至少 2 年经验。负责离线数仓建设。要求 SQL、Spark、Hive、ETL，熟悉 Flink 优先。",
+    "cases": [
+      [1,"本科，2 年经验。用 SQL 与 Spark 整理日志，在 Hive 维护数仓分区并编写 ETL 作业。","有完整数仓加工经验。"],
+      [1,"硕士，3 年开发经验。用 SQL 和 Spark 编写 ETL 任务，利用 Flink 清洗日志。","具备离线加工与流处理经历。"],
+      [0,"本科，5 年经验。用 MySQL 建表和维护索引，开发订单接口，了解 SQL。","业务建表与数据仓库加工不同。"],
+      [0,"本科，1 年开发经验。使用 SQL、Spark、Hive、ETL 工具和 Flink 建设数仓。","年限不够。"]
+    ]
+  }
+]

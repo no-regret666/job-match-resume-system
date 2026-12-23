@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import io
 import re
+from threading import Lock
+from zipfile import ZipFile
 from functools import lru_cache
 from pathlib import PurePath
 
 from fastapi import HTTPException, UploadFile
 from starlette.concurrency import run_in_threadpool
 
+OCR_LOCK = Lock()
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_PDF_PAGES = 6
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".png", ".jpg", ".jpeg", ".webp", ".bmp"}
@@ -42,14 +45,21 @@ def _ocr_image(image_bytes: bytes) -> tuple[str, float]:
         import numpy as np
     except ImportError as exc:
         raise RuntimeError("OCR 依赖未安装，请执行 pip install -r requirements.txt") from exc
-    image = cv2.imdecode(np.frombuffer(image_bytes, dtype=np.uint8), cv2.IMREAD_COLOR)
+    from PIL import Image
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as header:
+            if header.width*header.height > 24_000_000:
+                raise HTTPException(status_code=413, detail="图片超过 2400 万像素，请缩小后上传")
+        image = cv2.imdecode(np.frombuffer(image_bytes, dtype=np.uint8), cv2.IMREAD_COLOR)
+    except (OSError, ValueError, cv2.error, Image.DecompressionBombError) as exc:
+        raise HTTPException(status_code=400, detail="图片无效或尺寸过大") from exc
     if image is None:
         raise HTTPException(status_code=400, detail="无法读取图片，请更换清晰的图片")
-    h, w = image.shape[:2]
-    if w * h > 24_000_000:
-        ratio = (24_000_000 / (w * h)) ** 0.5
-        image = cv2.resize(image, (int(w * ratio), int(h * ratio)))
-    result = _ocr_engine()(image)
+    try:
+        with OCR_LOCK:
+            result = _ocr_engine()(image)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="OCR 暂不可用，请改用文本或 DOCX 简历") from exc
     texts = [str(value).strip() for value in (result.txts or []) if str(value).strip()]
     scores = list(result.scores or [])
     confidence = sum(float(value) for value in scores) / len(scores) if scores else 0.0
@@ -59,6 +69,9 @@ def _ocr_image(image_bytes: bytes) -> tuple[str, float]:
 def _parse_docx(content: bytes) -> str:
     try:
         from docx import Document
+        with ZipFile(io.BytesIO(content)) as archive:
+            if sum(item.file_size for item in archive.infolist()) > 50 * 1024**2:
+                raise ValueError("Expanded DOCX is too large")
         document = Document(io.BytesIO(content))
     except ImportError as exc:
         raise RuntimeError("DOCX 解析依赖未安装，请执行 pip install -r requirements.txt") from exc
@@ -81,21 +94,26 @@ def _parse_pdf(content: bytes) -> tuple[str, float, str]:
         raise RuntimeError("PDF 解析依赖未安装，请执行 pip install -r requirements.txt") from exc
     except Exception as exc:
         raise HTTPException(status_code=400, detail="PDF 文件损坏或无法读取") from exc
-    if document.page_count > MAX_PDF_PAGES:
-        raise HTTPException(status_code=413, detail=f"PDF 最多支持 {MAX_PDF_PAGES} 页")
-    text = "\n".join(page.get_text("text").strip() for page in document).strip()
-    if len(re.sub(r"\s", "", text)) >= 40:
-        return text, 1.0, "pdf-text"
-    pages, confidences = [], []
-    for page in document:
-        pixmap = page.get_pixmap(dpi=180, alpha=False)
-        page_text, confidence = _ocr_image(pixmap.tobytes("png"))
-        if page_text:
-            pages.append(page_text)
-        if confidence:
-            confidences.append(confidence)
-    average = sum(confidences) / len(confidences) if confidences else 0.0
-    return "\n".join(pages), round(average, 4), "pdf-ocr"
+    with document:
+        if document.needs_pass:
+            raise HTTPException(status_code=400, detail="请先解除 PDF 密码再上传")
+        if document.page_count > MAX_PDF_PAGES:
+            raise HTTPException(status_code=413, detail=f"PDF 最多支持 {MAX_PDF_PAGES} 页")
+        pages, confidences = [], []
+        for page in document:
+            text = page.get_text("text").strip()
+            if len(re.sub(r"\s", "", text)) < 10 and page.get_images():
+                scale = min(2.5, 3000/max(1, page.rect.width, page.rect.height))
+                pixmap = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+                scanned, confidence = _ocr_image(pixmap.tobytes("png"))
+                if scanned:
+                    text = scanned
+                    confidences.append(confidence)
+            if text:
+                pages.append(text)
+    if not confidences:
+        return "\n".join(pages), 1.0, "pdf-text"
+    return "\n".join(pages), round(sum(confidences)/len(confidences), 4), "pdf-ocr"
 
 
 async def parse_resume_upload(upload: UploadFile) -> dict:

@@ -1,0 +1,33 @@
+﻿第十组  ·  Windows 课程实例
+
+本组 2026 年 12 月 23 日已部署。下次授权开机后，只需打开桌面 job-match-10，双击一次 HAI-demo.cmd。保留终端窗口，浏览器会在混元自测通过后自动打开。无需重装或重新下载。上传演示可用本目录的 demo-go.pdf。演示完务必执行第 5 步。
+
+若要在服务运行时复测全部 40 对虚构样例，另开本目录命令窗口运行 .venv-hai\Scripts\python -m scripts.verify_hai --seconds 600 。测试期间不要同时点深度分析。实际结果保存在 artifacts\hai_evaluation.json。请为测试和关机预留足够的授权时长。
+
+以下步骤供新环境部署或排查使用。
+
+1. 在腾讯云算力管理中找到本组“软件2303第十组”，点击“算力连接”再选“远程桌面(RDP)”。只在腾讯云官方页面输入密码，不要在聊天中发送密码或截图。桌面内找到项目目录，右键解压，确认能看到 scripts 和 app 两个文件夹。
+
+快速入口　已配置 Python 和 PyTorch 环境时，双击 HAI-demo.cmd。它会首次准备环境，若未找到模型将单独询问是否下载约 8.45 GB 的公开权重。选择 N 可先查看基础页面。失败时按下文分步排查。
+
+2. 在项目文件夹顶部的路径栏输入 cmd 后回车。若课程镜像的 PyTorch 位于独立的 Conda 环境，先在 Anaconda Prompt 中激活那个环境，再 cd /d 到项目目录。以下命令逐条执行。
+
+scripts\hai.cmd inspect
+scripts\hai.cmd prepare
+
+确认能看到 GPU、Python 3.10 到 3.12 以及 CUDA True。安装只在项目 .venv-hai 中进行。需要手动指定 Python 时，可先执行 set "HAI_PYTHON=D:\实际环境\python.exe"。不需要修改防火墙。
+
+可先独立验证 GPU　只要课程环境已有 GPU 版 PyTorch，即可从项目目录执行 python scripts\verify_gpu.py。它在显卡上用已训练好的逻辑回归参数重新预测 1,315 对英文测试样本，逐项核对混淆矩阵，输出显卡、F1 和单批预测耗时。无需下载大模型。此项只验证英文分类，不代表混元推理。
+
+3. 如已有 Hunyuan-4B-Instruct 权重，先在当前窗口执行 set "HAI_MODEL_DIR=D:\实际路径\Hunyuan-4B-Instruct" 再执行 scripts\hai.cmd check。没有模型时，确认学校的下载要求、模型许可和磁盘空间后执行下面一行，从 ModelScope 下载约 8.45 GB 权重，成功后下次开机无需重复下载。
+
+scripts\hai.cmd download
+
+4. 首次演示先运行下列两条。第一条训练英文分类器、测试中文规则和接口性能。第二条加载模型，自测一条虚构简历，通过后启动服务。日后可直接执行第二条。
+
+scripts\hai.cmd evaluate
+scripts\hai.cmd demo
+
+在远程桌面内的浏览器打开 http://127.0.0.1:8010/ 。保留终端窗口，选 Go 后端样例，先展示 78 分，再点“腾讯云深度分析”并确认。核对模型、GPU、耗时和改写。推理成功才会出现模型结果。artifacts 里的 cloud_check 文件是程序自测记录，配合实例详情演示。若暂时无法加载模型，用 scripts\hai.cmd web 启动基础页面。即使模型不可用，基础匹配、推荐和数据页仍可展示。
+
+5. 演示结束后在终端按 Ctrl+C。在腾讯云控制台只选本组实例，点“关机”后等待状态变成“已关机”。关闭远程桌面会继续计费。默认盘关机超过 15 天后也有存储费用。依据学校安排处理，不要误点销毁。

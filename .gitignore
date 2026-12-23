@@ -9,3 +9,19 @@ __pycache__/
 # IDE
 .idea/
 .vscode/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+artifacts/cloud_cases.json
+.venv-hai/
+weights/
+artifacts/cloud_check*.json
+artifacts/verify_*.json
+artifacts/hai_evaluation.json
+.tools/
+
+# Rebuildable deliverables and Office lock files
+outputs/job-match-*.zip
+outputs/~$*

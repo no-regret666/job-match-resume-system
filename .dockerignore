@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!app/
+!app/**
+!data/
+!data/**
+!config/
+!config/model.json
+!artifacts/
+!artifacts/match_head.json
+!artifacts/evaluation.json
+**/__pycache__
+**/*.pyc
+**/.env*
+!artifacts/performance.json

@@ -1,0 +1,22 @@
+{
+  "source": "https://huggingface.co/datasets/cnamuangtoun/resume-job-description-fit",
+  "revision": "08978e21714984bb417547d2c0f9b477f5298163",
+  "sha256": {
+    "train": "b86fa488a21258015de1750633a9ac410f701ff96bf533f68978dbe3adec6d40",
+    "test": "f3c48f4cc3559bf192ebb9c241a30c601b5b8b3eee6f1656dd4d26dfd4b0887a"
+  },
+  "raw_labels": {
+    "No Fit": 4000,
+    "Potential Fit": 2000,
+    "Good Fit": 2000
+  },
+  "excluded": {
+    "invalid": 0,
+    "duplicates": 1,
+    "conflict": 12,
+    "ambiguous": 1998
+  },
+  "original_jobs": 351,
+  "original_resumes": 643,
+  "seed": 42
+}

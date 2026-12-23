@@ -1,0 +1,38 @@
+{
+  "dataset_sha256": "2ac08905eb927108714f977c858f47e514a07de1b1e12e593c33ea04d61ee9a8",
+  "model_sha256": "f3fe8467ad9555e714ae3f089aa96a64149e9bf2dfe5a7c19463fd7f3e4aa75e",
+  "shared_resumes_train_test": 427,
+  "baseline": {
+    "threshold": 0.12,
+    "tp": 297,
+    "fp": 414,
+    "tn": 443,
+    "fn": 161,
+    "accuracy": 0.5627,
+    "precision": 0.4177,
+    "recall": 0.6485,
+    "f1": 0.5081
+  },
+  "logistic": {
+    "threshold": 0.29,
+    "tp": 281,
+    "fp": 434,
+    "tn": 423,
+    "fn": 177,
+    "accuracy": 0.5354,
+    "precision": 0.393,
+    "recall": 0.6135,
+    "f1": 0.4791
+  },
+  "contextual": {
+    "threshold": 0.29,
+    "tp": 284,
+    "fp": 432,
+    "tn": 425,
+    "fn": 174,
+    "accuracy": 0.5392,
+    "precision": 0.3966,
+    "recall": 0.6201,
+    "f1": 0.4838
+  }
+}
